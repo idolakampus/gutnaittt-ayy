@@ -1,0 +1,96 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(180deg,#0b0f2b,#1b1b4d,#2b2b6f);
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    text-align:center;
+    color:white;
+}
+
+.text{
+    font-size:60px;
+    animation:fade 2s ease-in-out infinite alternate;
+}
+
+.sub{
+    margin-top:15px;
+    font-size:24px;
+    opacity:0.8;
+    animation:updown 2s infinite;
+}
+
+.moon{
+    font-size:90px;
+    margin-top:30px;
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes fade{
+    from{
+        opacity:0.5;
+        transform:scale(1);
+    }
+    to{
+        opacity:1;
+        transform:scale(1.08);
+    }
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+}
+
+@keyframes updown{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-6px);
+    }
+}
+
+/* Bintang */
+.stars::before,
+.stars::after{
+    content:"✨ ✨ ⭐ ✨ ⭐ ✨";
+    position:absolute;
+    width:100%;
+    left:0;
+    top:20%;
+    font-size:25px;
+    animation:twinkle 3s linear infinite;
+}
+
+.stars::after{
+    top:70%;
+    animation-delay:1.5s;
+}
+
+@keyframes twinkle{
+    0%{
+        opacity:0.2;
+    }
+    50%{
+        opacity:1;
+    }
+    100%{
+        opacity:0.2;
+    }
+}
